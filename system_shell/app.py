@@ -785,4 +785,8 @@ def main() -> int:
     window = MainWindow()
     set_app_icon(window, "system_shell_icon.png", assets_dir)
     window.show()
+    from rapidpy_common.updates import start_module_updates
+    from . import __version__
+
+    start_module_updates(window, "system_shell", "RapidPy System Shell", __version__)
     return app.exec()
