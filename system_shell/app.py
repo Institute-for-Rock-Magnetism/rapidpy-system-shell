@@ -352,6 +352,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setObjectName("systemShellWindow")
         self.setWindowTitle("RapidPy System Shell")
         self.setAccessibleName("RapidPy System Shell")
+        self.setMinimumSize(800, 580)
         self.resize(1280, 800)
         self.root = (station_data_directory() if getattr(sys, "frozen", False)
                      else Path(__file__).resolve().parents[2])
@@ -646,6 +647,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
         # Right column: safety & runtime context + activity console
         right_col = QtWidgets.QWidget()
+        right_col.setMinimumWidth(340)
         right_layout = QtWidgets.QVBoxLayout(right_col)
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(10)
